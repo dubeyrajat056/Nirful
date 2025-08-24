@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Responsive Dashboard with Form</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- intl-tel-input (for phone numbers) -->
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.19/css/intlTelInput.css" />
+
+  <!-- country-select (for country & nationality dropdowns with typing + flags) -->
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/country-select-js/2.0.1/css/countrySelect.min.css" />
+
+  <style>
+    body {
+      background-color: #f8f9fa;
+    }
+
+    .sidebar {
+      width: 250px;
+      height: 100vh;
+      position: fixed;
+      top: 0;
+      left: 0;
+      background: #0d6efd;
+      color: #fff;
+      padding-top: 20px;
+    }
+
+    .sidebar a {
+      color: #adb5bd;
+      display: block;
+      padding: 10px 20px;
+      text-decoration: none;
+    }
+
+    .sidebar a:hover,
+    .sidebar a.active {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+    }
+
+    .content {
+      margin-left: 250px;
+      padding: 20px;
+    }
+
+    .logo-img {
+      max-width: 40px;
+      margin-right: 10px;
+    }
+
+    @media (max-width: 991px) {
+      .sidebar {
+        display: none;
+      }
+
+      .content {
+        margin-left: 0;
+      }
+    }
+
+    .form-section {
+      max-width: 1200px;
+      margin: 20px auto;
+      padding: 20px;
+      background: #fff;
+      border-radius: 6px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    label {
+      font-weight: 500;
+      font-size: 14px;
+      margin-bottom: 5px;
+    }
+
+    .form-control,
+    .form-select {
+      border-radius: 4px;
+      font-size: 14px;
+    }
+
+    .btn-next {
+      background-color: #ff6600;
+      color: #fff;
+      border: none;
+      padding: 8px 30px;
+      font-size: 14px;
+      border-radius: 4px;
+      float: right;
+    }
+
+    .btn-next:hover {
+      background-color: #e65c00;
+    }
+
+    .iti {
+      width: 100%;
+    }
+
+    .country-select {
+      width: 100%;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Mobile Navbar -->
+  <nav class="navbar navbar-dark bg-primary d-lg-none">
+    <div class="container-fluid">
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <img src="LOGO.png" alt="Logo" class="logo-img">
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Offcanvas Menu -->
+  <div class="offcanvas offcanvas-start text-bg-dark" tabindex="-1" id="mobileMenu">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title d-flex align-items-center">
+        <img src="LOGO.png" alt="Logo" class="logo-img">
+      </h5>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body">
+      <a href="#" class="d-block mb-2">🏠 Dashboard</a>
+      <a href="#" class="d-block mb-2">📁 Projects</a>
+      <a href="#" class="d-block mb-2">👥 Users</a>
+      <a href="#" class="d-block mb-2">📊 Reports</a>
+      <a href="#" class="d-block mb-2">⚙️ Settings</a>
+    </div>
+  </div>
+
+  <!-- Desktop Sidebar -->
+  <div class="sidebar d-none d-lg-block">
+    <div class="d-flex align-items-center px-3 mb-4">
+      <img src="LOGO.png" alt="Logo" class="logo-img">
+    </div>
+    <a href="#" class="active">🏠 Dashboard</a>
+    <a href="#">📁 Projects</a>
+    <a href="#">👥 Users</a>
+    <a href="#">📊 Reports</a>
+    <a href="#">⚙️ Settings</a>
+  </div>
+
+  <!-- Main Content -->
+  <div class="content">
+    <div class="container-fluid form-section">
+      <h6 class="mb-3 fw-bold">Personal Information</h6>
+      <form id="infoForm">
+        <div class="row g-3">
+          <div class="col-md-4">
+            <label>Name</label>
+            <input type="text" class="form-control" required>
+          </div>
+          <div class="col-md-4">
+            <label>Date of Birth</label>
+            <input type="date" class="form-control" required>
+          </div>
+          <div class="col-md-4">
+            <label>Gender</label>
+            <select class="form-select" required>
+              <option value="">Select</option>
+              <option>Male</option>
+              <option>Female</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div class="col-md-6">
+            <label>Address Line 1</label>
+            <input type="text" class="form-control" required>
+          </div>
+          <div class="col-md-6">
+            <label>Address Line 2</label>
+            <input type="text" class="form-control" required>
+          </div>
+
+          <div class="col-md-4">
+            <label>City</label>
+            <input type="text" class="form-control" required>
+          </div>
+          <div class="col-md-4">
+            <label>Country</label>
+            <input type="text" id="country-input" class="form-control" required>
+          </div>
+          <div class="col-md-4">
+            <label>Pin/Zip Code</label>
+            <input type="text" class="form-control" required>
+          </div>
+
+          <div class="col-md-4">
+            <label>Nationality</label>
+            <input type="text" id="nationality-input" class="form-control" required>
+          </div>
+          <div class="col-md-4">
+            <label>Mobile Number</label>
+            <input type="tel" id="phone" class="form-control" required>
+          </div>
+          <div class="col-md-4">
+            <label>Alternate Number</label>
+            <input type="tel" id="alt-phone" class="form-control" required>
+          </div>
+
+          <div class="col-md-6">
+            <label>Email</label>
+            <input type="email" class="form-control" required>
+          </div>
+          <div class="col-md-6">
+            <label>Photo (35*45 mm)</label>
+            <input type="file" class="form-control" required>
+          </div>
+
+          <div class="col-md-6">
+            <label>Father's Name</label>
+            <input type="text" class="form-control" required>
+          </div>
+          <div class="col-md-6">
+            <label>Mother's Name</label>
+            <input type="text" class="form-control" required>
+          </div>
+
+          <!-- Marital Status -->
+          <div class="col-md-6">
+            <label>Marital Status</label>
+            <select id="maritalStatus" class="form-select" required>
+              <option value="">Select</option>
+              <option value="single">Single</option>
+              <option value="married">Married</option>
+              <option value="divorced">Divorced</option>
+              <option value="widowed">Widowed</option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label>Emergency Contact Number</label>
+            <input type="tel" id="emergency-phone" class="form-control" required>
+          </div>
+
+          <!-- Spouse + Children Section -->
+          <div id="familySection" class="col-12" style="display:none;">
+            <h6 class="mt-4 fw-bold">Spouse Information</h6>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label>Spouse Name</label>
+                <input type="text" class="form-control spouse-field" id="spouseName">
+              </div>
+              <div class="col-md-6">
+                <label>Spouse DOB</label>
+                <input type="date" class="form-control spouse-field" id="spouseDob">
+              </div>
+              <div class="col-md-6">
+                <label>Spouse Nationality</label>
+                <input type="text" class="form-control spouse-nationality spouse-field">
+              </div>
+              <div class="col-md-6">
+                <label>Number of Children</label>
+                <input type="number" min="0" class="form-control" id="numChildren">
+              </div>
+            </div>
+            <div id="childrenInfo" class="mt-3"></div>
+          </div>
+
+          <div class="col-md-6">
+            <label>National ID Number</label>
+            <input type="text" class="form-control" required>
+          </div>
+          <div class="col-md-6">
+            <label>National ID Issued By</label>
+            <input type="text" class="form-control" required>
+          </div>
+
+          <div class="col-md-6">
+            <label>Upload National ID</label>
+            <input type="file" class="form-control" required>
+          </div>
+          <div class="col-md-6">
+            <label>Police Clearance Certificate</label>
+            <input type="file" class="form-control" required>
+          </div>
+
+          <div class="col-12">
+            <button type="submit" class="btn-next">Next</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.19/js/intlTelInput.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/country-select-js/2.0.1/js/countrySelect.min.js"></script>
+
+  <script>
+    // Phone inputs
+    function initPhoneInput(id) {
+      const input = document.querySelector(id);
+      if (!input) return;
+      window.intlTelInput(input, {
+        initialCountry: "in",
+        preferredCountries: ["in", "us", "gb"],
+        separateDialCode: true
+      });
+    }
+    initPhoneInput("#phone");
+    initPhoneInput("#alt-phone");
+    initPhoneInput("#emergency-phone");
+
+    // Country & Nationality dropdowns
+    $("#country-input").countrySelect({
+      defaultCountry: "in",
+      preferredCountries: ['in', 'us', 'gb']
+    });
+
+    $("#nationality-input").countrySelect({
+      defaultCountry: "in",
+      preferredCountries: ['in', 'us', 'gb']
+    });
+
+    // Show family section based on marital status
+    $("#maritalStatus").on("change", function () {
+      const status = $(this).val();
+      if (["married", "divorced", "widowed"].includes(status)) {
+        $("#familySection").show();
+
+        // Make spouse fields required
+        $(".spouse-field").attr("required", true);
+
+        // init spouse nationality select
+        $(".spouse-nationality").countrySelect({
+          defaultCountry: "in",
+          preferredCountries: ['in', 'us', 'gb']
+        });
+      } else {
+        $("#familySection").hide();
+        $(".spouse-field").removeAttr("required");
+        $("#childrenInfo").html("");
+        $("#numChildren").val("");
+      }
+    });
+
+    // Generate children fields dynamically
+    $("#numChildren").on("input", function () {
+      const count = parseInt($(this).val()) || 0;
+      $("#childrenInfo").html("");
+      for (let i = 1; i <= count; i++) {
+        const child = `
+          <div class="border rounded p-3 mb-3">
+            <h6>Child ${i}</h6>
+            <div class="row g-3">
+              <div class="col-md-4">
+                <label>Child ${i} Name</label>
+                <input type="text" class="form-control child-field" name="child${i}Name" required>
+              </div>
+              <div class="col-md-4">
+                <label>Child ${i} DOB</label>
+                <input type="date" class="form-control child-field" name="child${i}Dob" required>
+              </div>
+              <div class="col-md-4">
+                <label>Child ${i} Nationality</label>
+                <input type="text" class="form-control child-nationality child-field" name="child${i}Nationality" required>
+              </div>
+            </div>
+          </div>`;
+        $("#childrenInfo").append(child);
+      }
+      // init nationality dropdowns for children
+      $(".child-nationality").countrySelect({
+        defaultCountry: "in",
+        preferredCountries: ['in', 'us', 'gb']
+      });
+    });
+
+    // On form submit, convert selects to country names
+    $("#infoForm").on("submit", function (e) {
+      e.preventDefault();
+
+      const countryData = $("#country-input").countrySelect("getSelectedCountryData");
+      const nationalityData = $("#nationality-input").countrySelect("getSelectedCountryData");
+      $("#country-input").val(countryData.name);
+      $("#nationality-input").val(nationalityData.name);
+
+      $(".spouse-nationality").each(function () {
+        const data = $(this).countrySelect("getSelectedCountryData");
+        $(this).val(data.name);
+      });
+
+      $(".child-nationality").each(function () {
+        const data = $(this).countrySelect("getSelectedCountryData");
+        $(this).val(data.name);
+      });
+
+      alert("Form ready to submit!");
+      this.submit();
+    });
+  </script>
+
+</body>
+</html>
